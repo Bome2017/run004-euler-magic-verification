@@ -1,0 +1,122 @@
+name: verify
+
+# Fresh reproducibility check of this artifact, from the checked-in
+# lean-toolchain, lakefile.toml and lake-manifest.json only.
+#
+# Every step fails closed: a non-zero exit, an unexpected axiom, an unlisted
+# file, a changed hash or a moved Mathlib pin all fail the run.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+
+  # ---------------------------------------------------------------- integrity
+  # Cheap, and independent of Lean. Runs on every push.
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: MANIFEST.sha256 covers exactly the tracked files and hashes
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_manifest.py
+
+      - name: LICENSE is the unmodified Apache-2.0 text
+        run: |
+          set -euo pipefail
+          echo "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE" \
+            | sha256sum -c -
+
+      - name: Independent checker reproduces every number deterministically
+        run: |
+          set -euo pipefail
+          python3 checker/verify_paper_claims.py | tee /tmp/checker-1.txt
+          python3 checker/verify_paper_claims.py > /tmp/checker-2.txt
+          grep -q '^ALL CHECKS PASSED' /tmp/checker-1.txt
+          grep -q '^ALL CHECKS PASSED' /tmp/checker-2.txt
+          diff -u /tmp/checker-1.txt /tmp/checker-2.txt
+          diff -u checker/expected_output.txt /tmp/checker-1.txt
+
+  # --------------------------------------------------------------------- lean
+  # The real reproducibility build. Slow: Mathlib cache plus the order-243
+  # certificate. Do not weaken --tstack or move the pin to make this pass.
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
+          df -h /
+
+      - name: Install elan, using the pinned toolchain
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            -o /tmp/elan-init.sh
+          bash /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Record the pinned Mathlib revision
+        id: pin
+        run: |
+          set -euo pipefail
+          rev=$(python3 -c "import json;print([p['rev'] for p in json.load(open('lake-manifest.json'))['packages'] if p['name']=='mathlib'][0])")
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+          echo "pinned Mathlib: $rev"
+          sha256sum lake-manifest.json > /tmp/manifest.before
+
+      - name: Toolchain actually in use
+        run: |
+          set -euo pipefail
+          cat lean-toolchain
+          lean --version
+          lake --version
+
+      - name: Fetch the pinned Mathlib build cache
+        run: |
+          set -euo pipefail
+          lake exe cache get
+
+      - name: Mathlib is at the pinned revision, unchanged
+        run: |
+          set -euo pipefail
+          sha256sum -c /tmp/manifest.before
+          got=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "expected ${{ steps.pin.outputs.rev }}"
+          echo "got      $got"
+          test "$got" = "${{ steps.pin.outputs.rev }}"
+
+      - name: Complete bounded Lean build (two pending roots maximum)
+        run: |
+          set -euo pipefail
+          scripts/build_lean_bounded.sh 2
+
+      - name: lake-manifest.json still unchanged after the build
+        run: |
+          set -euo pipefail
+          sha256sum -c /tmp/manifest.before
+
+      - name: Axiom trace — only propext, Classical.choice, Quot.sound
+        run: |
+          set -euo pipefail
+          lake env lean src/AxiomTrace.lean 2>&1 | tee /tmp/axioms.txt
+          python3 scripts/verify_axiom_trace.py /tmp/axioms.txt
+
+      - name: Tracked inputs untouched by the build
+        run: |
+          set -euo pipefail
+          git diff --exit-code
+          test -z "$(git status --short)"

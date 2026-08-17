@@ -1,0 +1,10 @@
+# Lake build outputs — never committed; the build is reproduced from
+# lean-toolchain, lakefile.toml and lake-manifest.json.
+/.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+
+# OS noise
+.DS_Store

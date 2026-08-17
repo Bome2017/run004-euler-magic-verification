@@ -1,0 +1,45 @@
+Order-243 witness, gamma = 6755703761825804241225 = 3249 * 9025 * 21609 * 53361 * 199809
+  [PASS] Definition 1.1 / shape
+  [PASS] Definition 1.1 / MMt
+  [PASS] Definition 1.1 / MtM
+  [PASS] Definition 1.1 / diagonal
+  [PASS] Definition 1.1 / antidiagonal
+  [PASS] Definition 1.1 / proper
+  [PASS] gamma != 0
+  [PASS] gamma is a perfect square (forced for odd order)
+  gamma = 6755703761825804241225 = 82193088285 ^2
+  entry gcd = 1
+  [PASS] entry gcd = 1 (primitive)
+  [PASS] number of distinct entry squares = 59049
+
+Factor checks:
+  [PASS] A is orthogonal-type with 9 distinct entry squares
+  [PASS] A is NOT Euler magic (a diagonal condition fails)
+  [PASS] B is orthogonal-type with 9 distinct entry squares
+  [PASS] B is NOT Euler magic (a diagonal condition fails)
+  [PASS] C is orthogonal-type with 9 distinct entry squares
+  [PASS] C is NOT Euler magic (a diagonal condition fails)
+  [PASS] D is orthogonal-type with 9 distinct entry squares
+  [PASS] D is NOT Euler magic (a diagonal condition fails)
+  [PASS] E is orthogonal-type with 9 distinct entry squares
+  [PASS] E is NOT Euler magic (a diagonal condition fails)
+
+Properness is exactly the distinct-product condition on the five seeds:
+  [PASS] the 9^5 = 59049 products of entry squares are pairwise distinct
+  [PASS] those products are exactly the entry squares of M243
+
+Intermediate blocks are Euler magic:
+  [PASS] kron27 A B C satisfies conditions (1),(2),(3)
+  [PASS] kron9 D E satisfies conditions (1),(2),(3)
+
+Fault-injection controls (each must FAIL a condition):
+  [PASS] single entry perturbed  (broken: MMt,MtM,diagonal)
+  [PASS] two rows swapped  (broken: diagonal,antidiagonal)
+  [PASS] wrong gamma  (broken: MMt,MtM,diagonal,antidiagonal)
+  [PASS] duplicate entry magnitude introduced  (broken: MMt,MtM,proper)
+  [PASS] matrix scaled by 2, gamma unchanged  (broken: MMt,MtM,diagonal,antidiagonal)
+  [PASS] plain (unreindexed) Kronecker product of the five seeds  (broken: diagonal,antidiagonal)
+  [PASS] positive control: 2*M is Euler magic and proper with 4*gamma
+
+FAILURES: 0
+RESULT: ORDER-243 WITNESS VERIFIED (Definition 1.1, proper)

@@ -1,0 +1,18 @@
+box  usable seeds  max over seeds of (min pairwise ratio of entry squares)
+  8            24  1.1458   (16641, [[7, 116, 56], [76, -49, 92], [104, 28, -71]])
+ 12           206  1.2132   (78961, [[9, 252, 124], [228, -79, 144], [164, 96, -207]])
+ 16           825  1.2326   (165649, [[3, 362, 186], [254, -147, 282], [318, 114, -227]])
+ 20          2273  1.2522   (370881, [[223, 536, 184], [424, -289, 328], [376, 8, -479]])
+ 24          5049  1.2637   (1216609, [[5, 978, 510], [678, -405, 770], [870, 310, -603]])
+ 28          9832  1.2637   (1216609, [[5, 978, 510], [678, -405, 770], [870, 310, -603]])
+
+Reading: the nine entry squares of a 3x3 orthogonality-type integer matrix
+always contain two within a factor of about 1.3, and the achievable value
+grows extremely slowly with the size of the search box.  Structurally, the
+quaternion parametrisation puts the six off-diagonal entries into three
+pairs 2(xy -+ wz), 2(xz -+ wy), 2(yz -+ wx); a pair is widely separated only
+when it nearly cancels, and the three cancellation conditions z ~ xy,
+y ~ xz, x ~ yz force w,x,y,z to be comparable, which forbids separation in
+all three pairs at once.  So the scale-separation route to an infinite
+3^k family is blocked, although the distinct-product condition itself is
+satisfiable (verified for k <= 7).

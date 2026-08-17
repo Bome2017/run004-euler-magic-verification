@@ -1,0 +1,191 @@
+name = "EulerMagicArtifact"
+defaultTargets = ["AxiomTrace"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "EulerKronecker"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerKroneckerProduct"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243"
+srcDir = "src"
+moreLeanArgs = ["--tstack=200000"]
+
+[[lean_lib]]
+name = "EulerOrder243Cert"
+srcDir = "src"
+moreLeanArgs = ["--tstack=4000000"]
+
+[[lean_lib]]
+name = "EulerOrder243Def"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows0"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows1"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows10"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows11"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows12"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows13"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows14"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows15"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows16"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows17"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows18"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows19"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows2"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows20"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows21"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows22"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows23"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows24"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows25"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows26"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows3"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows4"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows5"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows6"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows7"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows8"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder243Rows9"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder27"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder27General"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder81"
+srcDir = "src"
+moreLeanArgs = ["--tstack=200000"]
+
+[[lean_lib]]
+name = "EulerOrder81Cert"
+srcDir = "src"
+moreLeanArgs = ["--tstack=200000"]
+
+[[lean_lib]]
+name = "EulerOrder9"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder9General"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerOrder9Instance"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerProperCert"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerProperCertFuel"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerSpectrum"
+srcDir = "src"
+
+[[lean_lib]]
+name = "EulerThreePow"
+srcDir = "src"
+
+[[lean_lib]]
+name = "AxiomTrace"
+srcDir = "src"

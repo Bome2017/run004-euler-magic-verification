@@ -1,0 +1,31 @@
+Order-9 witness, gamma = 29322225
+  [PASS] Definition 1.1 / shape
+  [PASS] Definition 1.1 / MMt
+  [PASS] Definition 1.1 / MtM
+  [PASS] Definition 1.1 / diagonal
+  [PASS] Definition 1.1 / antidiagonal
+  [PASS] Definition 1.1 / proper
+  [PASS] gamma != 0
+  [PASS] gamma is a perfect square (forced for odd order)
+  gamma = 29322225 = 5415 ^2
+  entry gcd = 1
+  [PASS] entry gcd = 1 (primitive)
+  [PASS] number of distinct entry squares = 81
+
+Fault-injection controls (each must FAIL a condition):
+  [PASS] single entry perturbed  (broken: MMt,MtM,diagonal)
+  [PASS] two rows swapped (diagonal conditions must break)  (broken: diagonal,antidiagonal)
+  [PASS] matrix scaled by 2, gamma unchanged  (broken: MMt,MtM,diagonal,antidiagonal)
+  [PASS] wrong gamma  (broken: MMt,MtM,diagonal,antidiagonal)
+  [PASS] duplicate entry magnitude introduced  (broken: MMt,MtM,proper)
+  [PASS] positive control: 2*M is Euler magic and proper with 4*gamma
+
+Provenance cross-check (Kronecker factorisation):
+  [PASS] M9 equals the row-permuted Kronecker product A (x) B
+  [PASS] gamma = gamma_A * gamma_B
+  [PASS] A is orthogonal-type with 9 distinct squares
+  [PASS] B is orthogonal-type with 9 distinct squares
+  [PASS] neither factor satisfies the diagonal conditions (so neither is Euler magic)
+
+FAILURES: 0
+RESULT: ORDER-9 WITNESS VERIFIED (Definition 1.1, proper)

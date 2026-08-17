@@ -1,0 +1,130 @@
+
+=== Section 2: orthogonality factors (Example 2.3, Lemma 2.4) ===
+  [PASS] A is an orthogonality factor with gamma = 3249
+  [PASS] B is an orthogonality factor with gamma = 9025
+  [PASS] 3249 = 57^2 and 9025 = 95^2
+  [PASS] A main-diagonal square-sum = 4512 != 3249
+  [PASS] B main-diagonal square-sum = 19809 != 9025
+  [PASS] neither A nor B is Euler magic
+  [PASS] A entry squares = {16,256,289,529,784,1024,1936,2209,2704}
+  [PASS] B entry squares = {25,441,484,900,2500,2916,5625,6084,8100}
+  [PASS] A: entry-square array is semi-magic with line sum 3249
+  [PASS] B: entry-square array is semi-magic with line sum 9025
+
+=== Lemma 2.5: quaternion parametrisation and square constants ===
+  [PASS] R(w,x,y,z) R^T = N^2 I for all |w|,|x|,|y|,|z| <= 4
+  [PASS] A ~ R(-6,-4,-2,-1) modulo transpose/row-col perms/row-col signs
+  [PASS] B ~ R(-7,-6,-3,-1) modulo transpose/row-col perms/row-col signs
+  [PASS] every Table 1 factor constant is a perfect square
+
+=== Section 3: the criterion (Theorem 3.4, Cor 3.9) ===
+  [PASS] L_9 satisfies (star)
+  [PASS] L_27 satisfies (star)
+  [PASS] L_9 is invertible over F_3
+  [PASS] Theorem 3.4 for L_9: both diagonal sums = prod(gamma) on 500 random semi-magic tuples
+  [PASS] Theorem 3.4 for L_27: both diagonal sums = prod(gamma) on 500 random semi-magic tuples
+
+=== Theorem 3.5 (converse): exhaustive over GL_k(F_3), rank-5 basis ===
+  [PASS] each basis element is semi-magic with the stated line sum
+  [PASS] the 5 basis elements span the lattice of integer semi-magic arrays (2000 random arrays reconstructed)
+  [PASS] Theorem 3.5 at p=3, k=2: (star) decides the identity on ALL semi-magic arrays, for every one of the 48 elements of GL_2(F_3) (25 basis tuples each); 8 satisfy (star)
+  [PASS] Theorem 3.5 at p=3, k=3: (star) decides the identity on ALL semi-magic arrays, for every one of the 11232 elements of GL_3(F_3) (125 basis tuples each); 480 satisfy (star)
+  [PASS] k=3: 480 linear maps satisfying (star), i.e. 480*27 = 12960 affine ones
+  [FIRED] CONTROL: the identity holds on all semi-magic arrays for L = I_2 [I_2 violates (star)]
+
+=== Theorem 3.5 at p = 5 (and Corollary 3.8) ===
+  [PASS] p=5: basis has rank (p-1)^2+1 = 17
+  [PASS] p=5: every basis element is semi-magic with the stated line sum
+  [PASS] Theorem 3.5 at p=5, k=2: (star) decides the identity for all 480 elements of GL_2(F_5) (289 basis tuples each)
+  [PASS] Corollary 3.8 at p=5: NO L in GL_2(F_5) forces the identities for every semi-magic pair
+
+=== Proposition 3.7: only p <= 3 ===
+  [PASS] p = 2: exists L in GL_2(F_p) satisfying (star) -> True (expected True)
+  [PASS] p = 3: exists L in GL_2(F_p) satisfying (star) -> True (expected True)
+  [PASS] p = 5: exists L in GL_2(F_p) satisfying (star) -> False (expected False)
+  [PASS] p = 7: exists L in GL_2(F_p) satisfying (star) -> False (expected False)
+  [PASS] p = 11: exists L in GL_2(F_p) satisfying (star) -> False (expected False)
+  [PASS] p = 13: exists L in GL_2(F_p) satisfying (star) -> False (expected False)
+
+=== Example 3.3: the reindexing is necessary ===
+  [PASS] plain Kronecker product satisfies A A^T = gamma I
+  [PASS] plain Kronecker product main-diagonal square-sum = 89378208
+  [PASS] plain Kronecker product antidiagonal square-sum = 13509612
+  [PASS] plain Kronecker product has 81 distinct entry squares
+  [FIRED] CONTROL: plain Kronecker product is NOT Euler magic
+
+=== Theorem 4.1: order 9 ===
+  [PASS] M_9 as printed equals M_{L_9}(A,B)
+  [PASS] M_9 is Euler magic with gamma = 29322225
+  [PASS] 29322225 = 5415^2
+  [PASS] M_9 is proper
+  [PASS] M_9 is primitive (gcd of entries = 1)
+
+=== Theorem 5.1 / Table 1: orders 9, 27, 81, 243 ===
+  [PASS] order 9: seed constants = [3249, 9025]
+  [PASS] order 9: product of constants = 29322225
+  [PASS] order 9: gamma = 5415^2
+  [PASS] order 9: 81 entry-square products pairwise distinct
+  [PASS] order 27: seed constants = [5041, 9801, 11025]
+  [PASS] order 27: product of constants = 544710422025
+  [PASS] order 27: gamma = 738045^2
+  [PASS] order 27: 729 entry-square products pairwise distinct
+  [PASS] order 81: seed constants = [11025, 17161, 21609, 29241]
+  [PASS] order 81: product of constants = 119549586891519225
+  [PASS] order 81: gamma = 345759435^2
+  [PASS] order 81: 6561 entry-square products pairwise distinct
+  [PASS] order 243: seed constants = [3249, 9025, 21609, 53361, 199809]
+  [PASS] order 243: product of constants = 6755703761825804241225
+  [PASS] order 243: gamma = 82193088285^2
+  [PASS] order 243: 59049 entry-square products pairwise distinct
+
+  building witnesses and re-checking Definition 1.1 directly:
+  [PASS] order 27 witness is Euler magic and proper
+  [PASS] order 81 witness is Euler magic and proper
+  [FIRED] CONTROL: order 81 built WITHOUT the reindexing (L = I) is Euler magic
+  [FIRED] CONTROL: M_9 with one entry perturbed is still Euler magic
+  [FIRED] CONTROL: M_9 is Euler magic with the WRONG constant
+
+=== Lemma 3.9: direct sums of reindexings ===
+  [PASS] L_9 (+) L_9 satisfies (star)
+  [PASS] L_27 (+) L_9 satisfies (star)
+  [PASS] M_{L9(+)L9}(A',B',C',D') = M_{L9}(A',B') (x) M_{L9}(C',D')
+  [PASS] M_{L27(+)L9}(A..E) = M_{L27}(A,B,C) (x) M_{L9}(D,E)
+  [PASS] (star) for L(+)L' iff (star) for both, on all 2304 pairs in GL_2(F_3)^2
+  [FIRED] CONTROL: L_9 (+) I_2 satisfies (star)  [I_2 violates it]
+
+  order 243 (built from a 27-fold and a 9-fold factor):
+  [PASS] order 243 witness is Euler magic
+  [PASS] order 243 witness is proper
+
+=== Proposition 7.1: orders 729 and 2187 (exact computation) ===
+  [PASS] order 729: all 6 seeds are orthogonality factors
+  [PASS] order 729: seed constants match those printed in Appendix A
+  [PASS] order 729: product of constants = gamma_729
+  [PASS] order 729: 531441 entry-square products pairwise distinct
+  [PASS] order 729: each seed has 9 distinct entry squares
+  [PASS] order 2187: all 7 seeds are orthogonality factors
+  [PASS] order 2187: seed constants match those printed in Appendix A
+  [PASS] order 2187: product of constants = gamma_2187
+  [PASS] order 2187: 4782969 entry-square products pairwise distinct
+  [PASS] order 2187: each seed has 9 distinct entry squares
+
+=== Section 7 bridge: 729 and 2187 as single reindexed products ===
+  [PASS] L_9 (+) L_9 (+) L_9 in GL_6(F_3) satisfies (star)
+  [PASS] L_27 (+) L_9 (+) L_9 in GL_7(F_3) satisfies (star)
+  [PASS] order 729: M_{L9(+)L9(+)L9}(A1..A6) = M_{L9}(A1,A2) (x) M_{L9}(A3,A4) (x) M_{L9}(A5,A6)
+  [PASS] order 729: the resulting matrix is proper (531441 distinct entry squares)
+  [FIRED] CONTROL: L_9 (+) L_9 (+) I_2 satisfies (star)
+
+=== Appendix A remark: 243 tuple vs 2187 tuple ===
+  [PASS] first four constants agree
+  [PASS] factors 1, 3 and 4 coincide as matrices
+  [PASS] factor 2 does NOT coincide as a matrix
+  [PASS] factor 2 is equivalent modulo transpose / row-col perms / row-col signs
+
+=== Remark 3.10: the k=2 case is the classical MOLS pair ===
+  [PASS] over GL_2(F_3): (star)-maps, MOLS-inducing maps and invertible all-nonzero maps are the SAME set of 8
+  [PASS] L_9 induces the classical order-3 MOLS pair printed in Remark 3.10
+
+======================================================================
+ALL CHECKS PASSED; all fault-injection controls fired.

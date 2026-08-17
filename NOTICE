@@ -1,0 +1,48 @@
+Formal development and verification artifact accompanying
+
+    Tensor constructions for Euler magic matrices and proper examples of
+    orders 9, 27, 81 and 243
+
+Copyright 2026 Sanjit Singh Mehat
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this work except in compliance with the License. You may obtain a copy of the
+License in the file LICENSE, or at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+
+SCOPE
+
+The License above covers the material authored for this repository: the Lean
+sources under src/, the checker under checker/, the data and scripts under
+data/ and scripts/, the build configuration, and the accompanying documentation.
+
+It does NOT relicense anything else.
+
+  * Mathlib is an external dependency, pinned by revision in
+    lake-manifest.json and fetched at build time. It is not vendored here and
+    is not covered by this NOTICE. Mathlib is distributed by the
+    leanprover-community project under its own Apache License 2.0; see that
+    project for its terms and its own NOTICE.
+
+  * The Lean toolchain is likewise external, pinned in lean-toolchain and
+    obtained at build time under its own terms.
+
+  * LICENSE is the unmodified text of the Apache License, Version 2.0, as
+    published by the Apache Software Foundation
+    (SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30).
+    It is reproduced verbatim and is not a work of the copyright holder named
+    above.
+
+PROVENANCE
+
+Forty-four of the forty-five Lean modules under src/ are byte-for-byte copies of
+an earlier archived development by the same author; src/AxiomTrace.lean was
+written for this repository. PROVENANCE.md records this in full, together with
+the SHA-256 of the archive they were taken from.

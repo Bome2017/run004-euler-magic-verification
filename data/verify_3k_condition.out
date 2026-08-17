@@ -1,0 +1,55 @@
+
+k = 2   (order 3^2 = 9,  81 products)
+  [PASS] seed 0: A A^T = 3249 I, 9 distinct nonzero entry squares
+  [PASS] seed 1: A A^T = 9025 I, 9 distinct nonzero entry squares
+  gamma = 29322225
+  [PASS] the 81 products of entry squares are pairwise distinct
+
+k = 3   (order 3^3 = 27,  729 products)
+  [PASS] seed 0: A A^T = 3249 I, 9 distinct nonzero entry squares
+  [PASS] seed 1: A A^T = 9025 I, 9 distinct nonzero entry squares
+  [PASS] seed 2: A A^T = 21609 I, 9 distinct nonzero entry squares
+  gamma = 633623960025
+  [PASS] the 729 products of entry squares are pairwise distinct
+
+k = 4   (order 3^4 = 81,  6561 products)
+  [PASS] seed 0: A A^T = 3249 I, 9 distinct nonzero entry squares
+  [PASS] seed 1: A A^T = 9025 I, 9 distinct nonzero entry squares
+  [PASS] seed 2: A A^T = 21609 I, 9 distinct nonzero entry squares
+  [PASS] seed 3: A A^T = 53361 I, 9 distinct nonzero entry squares
+  gamma = 33810808130894025
+  [PASS] the 6561 products of entry squares are pairwise distinct
+
+k = 5   (order 3^5 = 243,  59049 products)
+  [PASS] seed 0: A A^T = 3249 I, 9 distinct nonzero entry squares
+  [PASS] seed 1: A A^T = 9025 I, 9 distinct nonzero entry squares
+  [PASS] seed 2: A A^T = 21609 I, 9 distinct nonzero entry squares
+  [PASS] seed 3: A A^T = 53361 I, 9 distinct nonzero entry squares
+  [PASS] seed 4: A A^T = 199809 I, 9 distinct nonzero entry squares
+  gamma = 6755703761825804241225
+  [PASS] the 59049 products of entry squares are pairwise distinct
+
+k = 6   (order 3^6 = 729,  531441 products)
+  [PASS] seed 0: A A^T = 3249 I, 9 distinct nonzero entry squares
+  [PASS] seed 1: A A^T = 9025 I, 9 distinct nonzero entry squares
+  [PASS] seed 2: A A^T = 21609 I, 9 distinct nonzero entry squares
+  [PASS] seed 3: A A^T = 53361 I, 9 distinct nonzero entry squares
+  [PASS] seed 4: A A^T = 159201 I, 9 distinct nonzero entry squares
+  [PASS] seed 5: A A^T = 257049 I, 9 distinct nonzero entry squares
+  gamma = 1383621370577137212748452225
+  [PASS] the 531441 products of entry squares are pairwise distinct
+
+k = 7   (order 3^7 = 2187,  4782969 products)
+  [PASS] seed 0: A A^T = 3249 I, 9 distinct nonzero entry squares
+  [PASS] seed 1: A A^T = 9025 I, 9 distinct nonzero entry squares
+  [PASS] seed 2: A A^T = 21609 I, 9 distinct nonzero entry squares
+  [PASS] seed 3: A A^T = 53361 I, 9 distinct nonzero entry squares
+  [PASS] seed 4: A A^T = 159201 I, 9 distinct nonzero entry squares
+  [PASS] seed 5: A A^T = 488601 I, 9 distinct nonzero entry squares
+  [PASS] seed 6: A A^T = 522729 I, 9 distinct nonzero entry squares
+  gamma = 1374777097726234503832371133749225
+  [PASS] the 4782969 products of entry squares are pairwise distinct
+
+FAILURES: 0
+RESULT: distinct-product condition verified exactly for k = 2..7
+        (orders 9, 27, 81, 243, 729, 2187 in the 3^k family)
