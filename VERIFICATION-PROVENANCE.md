@@ -1,0 +1,9 @@
+# Source and provenance
+
+The computational and formal files come from [release v1.0.0, commit b9b4821f2078fcd75c7786e760f336c7688ced30](https://github.com/Bome2017/run004-euler-magic-verification/tree/b9b4821f2078fcd75c7786e760f336c7688ced30). The release was published on 17 August 2026 UTC. The project records its copyright, scope and external dependencies in [NOTICE](NOTICE).
+
+The original research archive (1,874,496 bytes, SHA-256 `8ee83fd290ec920a3fe16c5563159b76f04841fde1fdc2a22d1acde9333f40a8`) contains 173 files. Of its 51 Lean files, 48 are in its Lean development directory. The public release packages 44 mathematical modules from that archive and a declaration trace written for the release. Its 45 Lean files include all 27 order-243 row certificates. The eight verification data files and the six original mathematical scripts retain their original contents. The independent arithmetic checker reconstructs the witnesses and runs deliberate error controls.
+
+The verification release preserves the original toolchain, the Mathlib revision and all transitive dependency pins. Its project name and library declarations were adapted for a standalone build. See [the public build](https://github.com/Bome2017/run004-euler-magic-verification/actions/runs/31995909696) for the result of the bounded build, axiom audit and integrity checks.
+
+In this edition the verification guide and provenance are [VERIFICATION.md](VERIFICATION.md) and [VERIFICATION-PROVENANCE.md](VERIFICATION-PROVENANCE.md). The [claim map](CLAIM_MAP.md) records the overlap between the paper and the original Lean development. The verification files retain their historical root paths. The [manifest checker](scripts/verify_manifest.py) and [CI workflow](.github/workflows/verify.yml) check the verification file set and the expanded paper release. The [article provenance](PROVENANCE.md) identifies the subsequent independent formalization.

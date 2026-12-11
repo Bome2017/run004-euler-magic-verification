@@ -1,156 +1,48 @@
-# Formal development and verification artifact
+# Tensor constructions for Euler magic matrices and proper examples of orders 9, 27, 81 and 243
 
-Accompanies
+[Public archival release v1.1.0](https://github.com/Bome2017/run004-euler-magic-verification/releases/tag/v1.1.0) · 2026-12-11 (UTC) · [File checksums](SHA256SUMS)
 
-> **Tensor constructions for Euler magic matrices and proper examples of
-> orders 9, 27, 81 and 243**
-> Sanjit Singh Mehat
+Sanjit Singh Mehat · Independent Researcher
 
-This repository contains everything needed to check the paper's formal and
-computational claims, and nothing else. It is not the research repository.
+[Editorial revision, 11 December 2026](manuscript/paper.pdf) · [LaTeX source](manuscript/paper.tex) · [Published arXiv v1](https://arxiv.org/abs/2609.05530v1)
 
-## What is here
+This edition contains the revised manuscript and its verification materials. The arXiv link identifies the original preprint.
 
-```
-src/            45 Lean 4 modules (44 copied verbatim, AxiomTrace.lean written for this artifact)
-checker/        an independent Python 3 checker + its expected output
-data/           witness and verification data from the original development
-scripts/        original verification scripts + repository integrity/build tools
-lean-toolchain  pinned Lean version
-lakefile.toml   library targets
-lake-manifest.json  pinned Mathlib revision
-CLAIM_MAP.md    every claim in the paper -> what establishes it
-PROVENANCE.md   where these files came from, and the one file that was edited
-MANIFEST.sha256 SHA-256 of every file here
+With TeX Live, pdfLaTeX and latexmk installed, build the article in a working copy.
+
+```sh
+(cd manuscript && latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex)
 ```
 
-## The reproducibility gates
+See [provenance](PROVENANCE.md), [rights and attribution](RIGHTS.md), [AI use](AI_USE.md) and [citation metadata](CITATION.cff).
 
-### 1. Kernel-check the formal development
+## Reproduce the author’s verification artifact
 
-```
-lake exe cache get                 # optional but strongly recommended: prebuilt Mathlib
-scripts/build_lean_bounded.sh 2    # complete build, at most two pending Lean roots
-lake env lean src/AxiomTrace.lean 2>&1 | tee /tmp/run004-axioms.txt
-python3 scripts/verify_axiom_trace.py /tmp/run004-axioms.txt
-```
+The Lean sources, checker and data use the same root paths as the [original verification release](https://github.com/Bome2017/run004-euler-magic-verification/releases/tag/v1.0.0). Run the following from the repository root in a working copy. [The verification guide](VERIFICATION.md) describes the source layout.
 
-Do not replace the bounded build command with a cold `lake build AxiomTrace` on
-a memory-constrained machine. Lake 5.0.0 has no job-count command-line option;
-from a cold tree it schedules all 27 independent order-243 row certificates at
-once. The supplied script builds shared dependencies first and presents at most
-two unfinished row targets to Lake at a time. Pass `1` instead of `2` for the
-most conservative build.
-
-`AxiomTrace` prints `#print axioms` for all 39 Lean declarations named by
-`CLAIM_MAP.md`. Individual declarations can use fewer axioms, but the union must
-be exactly
-
-```
-propext, Classical.choice, Quot.sound
+```sh
+shasum -a 256 -c MANIFEST.sha256
+python3 -B checker/verify_paper_claims.py > actual.txt
+diff -u checker/expected_output.txt actual.txt
 ```
 
-and every requested declaration must produce exactly one report. Anything else
-— in particular `sorryAx`, an extra axiom, or a missing report — fails the
-verification script.
+The checker uses the Python 3 standard library. It verifies the orders through 2187, including 4,782,969 products at the largest order. Its finite tests of the support criterion supplement the written proof.
 
-Requirements: Lean `v4.28.0` as pinned in `lean-toolchain`, and roughly 8 GB of
-RAM. The order-243 certificate is large; `lakefile.toml` already sets
-`--tstack=4000000` for it, and building that module alone can take on the order
-of an hour on a laptop. Orders 9, 27 and 81 build in minutes.
+For Lean, use Git, elan and Bash with network access for the pinned dependencies. Start at the repository root with the supplied lockfile. Building one root at a time reduces peak memory.
 
-To check one of the smaller orders after fetching the cache:
-
-```
-lake build +EulerOrder9      # or +EulerOrder27, +EulerOrder81
+```sh
+lake exe cache get
+bash scripts/build_lean_bounded.sh 1
+lake env lean src/AxiomTrace.lean > axioms.txt 2>&1
+python3 scripts/verify_axiom_trace.py axioms.txt
 ```
 
-### 2. Re-verify the numbers independently
+Lean 4.28.0 and Mathlib `8f9d9cff6bd728b17a24e163c9402775d9e6a365` are pinned. Expect 39 declaration reports and a combined axiom set of `propext`, `Classical.choice` and `Quot.sound`. The order-243 check is resource intensive.
 
-```
-python3 checker/verify_paper_claims.py
-```
+## Scope of the original artifact
 
-Pure Python 3, standard library only, no third-party packages. It reads
-Definition 1.1 from the paper, rebuilds every witness from the printed factors,
-and re-derives every constant, sharing no code with either the search that found
-the witnesses or the Lean development. It ends with
+The four proper existence results at orders 9, 27, 81 and 243 are in the author’s Lean sources. Theorem 5.3 gives Euler magic matrices for every power covered by the theorem without asserting properness at every exponent. The general support criterion and converse have written proofs. The original artifact verifies orders 729 and 2187 computationally.
 
-```
-ALL CHECKS PASSED; all fault-injection controls fired.
-```
+The full equivalence in Proposition 6.1 follows by reindexing. The cited declarations in this artifact prove sufficiency. A [later independent Lean project](https://github.com/google-deepmind/formal-papers-2026/tree/18792c65c1a00793f457747d168fb4eef3dd5513/arxiv/2609.05530) proves the equivalence, the general support criterion and other results listed in [provenance](PROVENANCE.md). The [v1.0.0 public build](https://github.com/Bome2017/run004-euler-magic-verification/actions/runs/31995909696) passed 39 axiom reports, including order 243.
 
-and exits non-zero otherwise. `checker/expected_output.txt` is a full reference
-run. Add `--fast` to skip the order-2187 distinct-product check (4 782 969
-products, the only slow step); the full run takes about a minute.
-
-To verify deterministic output as CI does, capture a second full run and compare
-both runs to one another and to `checker/expected_output.txt`.
-
-The **controls** matter as much as the checks. Each is a deliberate fault that
-*must* fail — for instance the plain unreindexed Kronecker product must **not**
-be Euler magic, and `L₉ ⊕ L₉ ⊕ I₂` must **not** satisfy the support condition
-(★). A run in which a control fails to fire is reported as an error, because it
-would mean the checks have no teeth.
-
-### 3. Verify repository integrity
-
-```
-python3 scripts/verify_manifest.py
-```
-
-This checks both parts of the manifest contract: its path set is exactly the
-standalone repository's tracked files other than `MANIFEST.sha256`, and every
-SHA-256 matches. `--write` exists only for an intentional packaging change;
-never use it to make unexplained source drift disappear.
-
-## Reading the Lean sources
-
-Two things will look odd to a reader coming from the paper, and neither is a
-defect.
-
-**The header comments refer to an internal run-numbering scheme.** Phrases such
-as "Run 004" and "Run 005" in the module docstrings belong to the research
-process that produced the development and correspond to nothing in the paper.
-In particular, the order-6 result mentioned in some headers is separate,
-contemporaneous work that this paper does not use. The docstrings are not
-load-bearing; the mathematics is in the declarations, and `CLAIM_MAP.md` gives
-the correspondence to the paper. These files are shipped unedited so that they
-can be checked against the archived artifact hash recorded in `PROVENANCE.md`.
-
-**Numbering in the docstrings does not track the paper's.** The paper's theorem
-numbers changed during revision; `CLAIM_MAP.md` is authoritative.
-
-## Scope
-
-The development formalises the four existence results and the two instances of
-the construction used to obtain them. It does **not** formalise Theorem 3.4 in
-its general form (arbitrary `k` and `L`), Theorem 3.5, or Proposition 3.7; those
-are paper proofs, checked computationally by `checker/`. `CLAIM_MAP.md` marks
-each case explicitly, and §8 of the paper says the same.
-
-One limitation is recorded in the paper and repeated here: the order-243
-certificate is kernel-verified in the archived development, but was **not**
-rebuilt while preparing the paper, because that environment had no Mathlib
-build. Its witness *was* reproduced there by exact integer arithmetic. Building
-`EulerOrder243` from this artifact is what closes that gap, and is the single
-most useful thing a referee can run.
-
-## Licence
-
-Apache License 2.0 — see `LICENSE` (the unmodified Apache text) and `NOTICE`
-(copyright and scope). It covers the material authored for this repository: the
-Lean sources under `src/`, the checker, the data and scripts, the build
-configuration and this documentation.
-
-It relicenses nothing else. Mathlib and the Lean toolchain are **external
-pinned dependencies**, fetched at build time and not vendored here; each carries
-its own terms. `NOTICE` says so explicitly.
-
-## Continuous integration
-
-`.github/workflows/verify.yml` performs the whole check from the pinned inputs
-alone, and fails closed at every step. The `integrity` job checks the exact
-manifest and two deterministic full checker runs; the `lean` job uses the same
-two-root bounded build and exact axiom-trace verifier documented above. Both are
-described in `PROVENANCE.md`.
+The separately packaged companion note, *Uniform proper Euler magic matrices at powers of three*, provides distinct-product factors for every exponent at least two and a Lean proof of the resulting properness theorem. It has its own dependency pins and is outside v1.0.0.

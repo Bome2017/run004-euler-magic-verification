@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify or intentionally regenerate MANIFEST.sha256 from tracked files."""
+"""Verify or intentionally regenerate MANIFEST.sha256 from the tracked verification files."""
 
 from __future__ import annotations
 
@@ -14,12 +14,23 @@ MANIFEST = ROOT / "MANIFEST.sha256"
 LINE = re.compile(r"^([0-9a-f]{64})  (.+)$")
 
 
+# The public verification project predates the manuscript package. Keep this
+# manifest scoped to its contents. The outer SHA256SUMS covers the entire
+# release, including this manifest, without a checksum cycle.
+VERIFICATION_FILES = {
+    ".gitignore", "CLAIM_MAP.md", "LICENSE", "NOTICE",
+    "VERIFICATION.md", "VERIFICATION-PROVENANCE.md",
+    "lake-manifest.json", "lakefile.toml", "lean-toolchain",
+}
+VERIFICATION_TREES = (".github/workflows/", "checker/", "data/", "scripts/", "src/")
+
+
 def tracked_files() -> list[str]:
     raw = subprocess.check_output(
         ["git", "-C", str(ROOT), "ls-files", "-z"],
     )
     paths = [p.decode("utf-8") for p in raw.split(b"\0") if p]
-    return sorted(p for p in paths if p != "MANIFEST.sha256")
+    return sorted(p for p in paths if p in VERIFICATION_FILES or p.startswith(VERIFICATION_TREES))
 
 
 def digest(path: str) -> str:
@@ -52,7 +63,7 @@ def verify(paths: list[str]) -> int:
         listed[path] = expected
 
     if sorted(listed) != paths:
-        errors.append("manifest paths do not exactly match tracked files")
+        errors.append("manifest paths do not exactly match the tracked verification files")
         missing = sorted(set(paths) - set(listed))
         extra = sorted(set(listed) - set(paths))
         if missing:

@@ -25,10 +25,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: MANIFEST.sha256 covers exactly the tracked files and hashes
+      - name: Verify the verification manifest and the complete release checksums
         run: |
           set -euo pipefail
           python3 scripts/verify_manifest.py
+          sha256sum -c SHA256SUMS
+          git ls-files | LC_ALL=C sort > "$RUNNER_TEMP/release-paths"
+          { cut -c67- SHA256SUMS; echo SHA256SUMS; } | LC_ALL=C sort > "$RUNNER_TEMP/checksum-paths"
+          diff -u "$RUNNER_TEMP/release-paths" "$RUNNER_TEMP/checksum-paths"
 
       - name: LICENSE is the unmodified Apache-2.0 text
         run: |

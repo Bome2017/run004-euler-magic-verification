@@ -1,15 +1,13 @@
 # Claim map
 
 Every numbered claim in the paper, and what establishes it. Numbering is that of
-the manuscript sent for review (16 pages). Lean declarations live in namespace
+arXiv:2609.05530v1. Lean declarations live in namespace
 `EulerSpectrum`; the file column gives the module in `src/`.
 
 Status values:
 
 - **Lean** — kernel-verified; the declaration is traced in `src/AxiomTrace.lean`.
-- **Lean (archived)** — kernel-verified in the archived development, not rebuilt
-  during preparation of the paper. Building it here is what closes that gap.
-- **paper** — proved in the paper; not formalised.
+- **paper** — proved in the article and outside the listed original Lean results.
 - **checker** — re-derived by `checker/verify_paper_claims.py`.
 
 ---
@@ -38,7 +36,7 @@ Status values:
 
 | Paper | Status | Establishes it | File |
 |---|---|---|---|
-| Lemma 3.2, orthogonality inherited | Lean | `Order9.kron9_orth`, `Order27.kron27_orth` | `EulerOrder9General.lean`, `EulerOrder27General.lean` |
+| Lemma 3.2, orthogonality inherited | paper for general k, Lean for k=2,3 | `Order9.kron9_orth`, `Order27.kron27_orth` | `EulerOrder9General.lean`, `EulerOrder27General.lean` |
 | **Ex. 3.3, plain Kronecker fails the diagonals** | checker | control, must fire | — |
 | **Thm 3.4, general `k` and `L`** | **paper** | — | — |
 | Thm 3.4 at `k=2`, `L=L₉` | **Lean** | `Order9.kron9_isEulerMagic` | `EulerOrder9General.lean` |
@@ -49,7 +47,7 @@ Status values:
 | **Prop. 3.7, `(★)` iff `p ≤ 3`** | **paper** | verified `p ≤ 13` | — |
 | Cor. 3.8, universal two-factor | paper | Prop. 3.7 + Thm 3.5; verified at `p=5` | — |
 | Rem. 3.10, MOLS coincidence | checker | all 48 maps of `GL₂(𝔽₃)` | — |
-| Cor. 3.11, `L₉` and `L₂₇` satisfy `(★)` | Lean | `kron9_isEulerMagic`, `kron27_isEulerMagic` | as above |
+| Cor. 3.11, `L₉` and `L₂₇` satisfy `(★)` | paper and finite check for the support condition, Lean for the two Euler-magic consequences | `kron9_isEulerMagic`, `kron27_isEulerMagic` | as above |
 | **Lemma 3.12, direct sums** | paper | checker: identity + `(★)`, with control | — |
 | Lemma 3.13, Kronecker preservation (Kominers) | Lean | `kronLex_isEulerMagic_of_eulerMagic` | `EulerKroneckerProduct.lean` |
 
@@ -62,8 +60,8 @@ Status values:
 | — its two halves | Lean | `Order9.m9_isEulerMagic`, `Order9.m9_isProper` | `EulerOrder9.lean` |
 | Thm 5.1, order 27 | Lean | `Order27.exists_proper_eulerMagic_twentyseven` | `EulerOrder27.lean` |
 | Thm 5.1, order 81 | Lean | `Order81.exists_proper_eulerMagic_eightyone` | `EulerOrder81.lean` |
-| Thm 5.1, **order 243** | **Lean (archived)** | `Order243.exists_proper_eulerMagic_243` | `EulerOrder243.lean` |
-| — same, as `3^5` | Lean (archived) | `Order243.exists_proper_eulerMagic_three_pow_five` | `EulerOrder243.lean` |
+| Thm 5.1, **order 243** | **Lean** | `Order243.exists_proper_eulerMagic_243` | `EulerOrder243.lean` |
+| — same, as `3^5` | Lean | `Order243.exists_proper_eulerMagic_three_pow_five` | `EulerOrder243.lean` |
 | Table 1, constants are squares | Lean | `gamma_twentyseven_is_square`, `gamma_eightyone_is_square` | resp. files |
 | Thm 5.3, general `3^k` | Lean | `exists_eulerMagic_three_pow_prod` | `EulerThreePow.lean` |
 | — with identity seeds | Lean | `exists_eulerMagic_three_pow` | `EulerThreePow.lean` |
@@ -73,7 +71,7 @@ Status values:
 
 | Paper | Status | Establishes it | File |
 |---|---|---|---|
-| Prop. 6.1, properness ⟺ distinct products | Lean | `isProper_kronLex_of_injective`, `isProper_kron9_of_injective`, `isProper_kron27_of_injective`, `isProper_submatrix` | `EulerThreePow.lean` |
+| Prop. 6.1, properness ⟺ distinct products | paper for the equivalence, Lean for sufficiency | `isProper_kronLex_of_injective`, `isProper_kron9_of_injective`, `isProper_kron27_of_injective`, `isProper_submatrix` | `EulerThreePow.lean` |
 | §6 separation bound | checker + `scripts/seed_separation.py` | bounded: quaternions with `|w|,|x|,|y|,|z| ≤ 28` | `data/seed_separation.out` |
 | **Prop. 7.1, orders 729 and 2187** | **checker** | all `9⁶` and `9⁷` products; also `scripts/verify_3k_condition.py` | `data/verify_3k_condition.out` |
 | §7 direct-sum identification | checker | `M_{L₉⊕L₉⊕L₉}` at 729, `M_{L₂₇⊕L₉⊕L₉}` at 2187 | — |
@@ -81,21 +79,11 @@ Status values:
 
 ---
 
-## What is **not** formalised
+## Scope of this verification release
 
-Stated plainly, because §8 of the paper says the same and a referee should not
-have to infer it:
+The original artifact contains Lean proofs for the two specified reindexings. The general support criterion and converse, the two-factor prime classification and the direct-sum argument are written in the paper. For orders 729 and 2187 the original artifact supplies exact integer verification. For every exponent at least two the general theorem in this artifact proves ordinary existence. Its properness conclusion requires distinct products.
 
-1. **Theorem 3.4 in general form.** Only the two instances `L₉` and `L₂₇` are in
-   Lean. The general statement over arbitrary `k` and `L` is a paper proof.
-2. **Theorem 3.5** (the converse), **Proposition 3.7** and **Corollary 3.8**.
-   Paper proofs, checked computationally over the ranges given above.
-3. **Lemma 3.12** (direct sums). Paper proof; the identity and the `(★)`
-   inheritance are checked.
-4. **Proposition 7.1** (orders 729 and 2187). Exact integer computation only —
-   these two orders are *not* in the Lean development at all.
-5. **No infinite family.** Nothing here proves proper Euler magic matrices exist
-   in every order `3^k`. That is Problem 9.1, open.
+The [later independent formalization](https://github.com/google-deepmind/formal-papers-2026/tree/18792c65c1a00793f457747d168fb4eef3dd5513/arxiv/2609.05530) proves the general support criterion and converse, the two-factor prime classification, the distinct-product equivalence and existence of proper examples through 2187. It is a separate project. The [original verification release](https://github.com/Bome2017/run004-euler-magic-verification/releases/tag/v1.0.0) remains independently identified.
 
 ## Independent verification of the witnesses
 
