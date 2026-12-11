@@ -2,7 +2,7 @@
 
 Sanjit Singh Mehat · Independent Researcher
 
-The formal source and verification code correspond to the author's [v1.0.0 release](https://github.com/Bome2017/run004-euler-magic-verification/releases/tag/v1.0.0). This edition updates the explanatory material. See the [manuscript and reproduction guide](README.md) and [scope of verification](CLAIM_MAP.md).
+The formal sources come from the author’s [v1.0.0 release](https://github.com/Bome2017/run004-euler-magic-verification/releases/tag/v1.0.0). Revision v1.1.1 also updates the verification code and the bounded-ratio replay. See the [manuscript and reproduction guide](README.md) and [scope of verification](CLAIM_MAP.md).
 
 ## What is here
 
@@ -87,6 +87,8 @@ The **controls** matter as much as the checks. Each is a deliberate fault that
 be Euler magic, and `L₉ ⊕ L₉ ⊕ I₂` must **not** satisfy the support condition
 (★). A run in which a control fails to fire is reported as an error, because it
 would mean the checks have no teeth.
+
+For the auxiliary separation calculation, run `python3 -B scripts/seed_separation.py` from the repository root and compare the output with `data/seed_separation.out`. It uses the recovered quaternion generator and orders the ratios exactly as rational numbers. The table displays the maximizing ratio to four decimal places. See [verification provenance](VERIFICATION-PROVENANCE.md) for the original archive identification.
 
 ### 3. Check the archive
 

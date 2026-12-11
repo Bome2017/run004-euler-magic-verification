@@ -2,23 +2,16 @@
 """Exact verification of the *distinct-product condition* for the seed tuples
 found by `order3k_search.py`, for k = 2 … 7.
 
-What this does and does not establish
--------------------------------------
-For any k seeds `A_1 … A_k` of size 3x3 with `A_i A_i^T = g_i I`, the reindexed
-Kronecker product (kron9 / kron27 blocks combined lexicographically) is an Euler
-magic matrix of order 3^k with constant `g_1 … g_k`.  That half is a *theorem*,
-proved in Lean: `EulerSpectrum.exists_eulerMagic_three_pow_prod`.
+These finite checks verify each supplied tuple in exact integer arithmetic.
+The squared entries of the reindexed tensor matrix are products of one
+squared entry from each seed. Pairwise distinct products give properness.
 
-Its entry squares are exactly the 9^k products of one entry square from each
-seed (`EulerSpectrum.isProper_kronLex_of_injective`,
-`isProper_kron9_of_injective`, `isProper_kron27_of_injective`), so the product
-matrix is PROPER if and only if those 9^k products are pairwise distinct.
-
-This script checks that finite condition exactly, in Python, for the tuples
-found by the search.  For k = 2,3,4,5 the resulting witnesses are additionally
-verified inside the Lean kernel (orders 9, 27, 81, 243).  For k = 6,7 only this
-exact computation exists, so the corresponding statements are
-PYTHON/EXACT-COMPUTATION VERIFIED, not LEAN KERNEL VERIFIED.
+For orders 9, 27, 81 and 243, the original Lean artifact proves existence
+using the witnesses identified in the paper's Table 1. In particular the
+tuples below for orders 27 and 81 have different Gram constants from those
+in Table 1. For 729 and 2187 the original artifact provides arithmetic
+checks. The separate Google DeepMind project cited in the paper subsequently
+formalized existence in both orders.
 """
 import sys
 

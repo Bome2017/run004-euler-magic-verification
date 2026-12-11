@@ -555,13 +555,12 @@ violating \eqref{eq:star} is not thereby prevented from satisfying the
 identities on some particular, specially structured family of factors. We make
 no claim in that direction, and nothing below depends on one.
 
-As an independent check on Theorem~\ref{thm:converse}, both identities were
-evaluated on all $5^k$ tuples drawn from a basis of $W$ --- which by
-multilinearity decides them for all semi-magic arrays --- for every $L$ in
-$GL_2(\FF_3)$ and $GL_3(\FF_3)$. Condition \eqref{eq:star} held for exactly
-those $L$ for which the identities held, in all $48+11\,232$ cases; $8$ and
-$480$ maps respectively satisfy \eqref{eq:star}. This is verification, not part
-of the proof.
+For every $L$ in $GL_2(\FF_3)$ and $GL_3(\FF_3)$ the checker tests
+the two identities on tuples drawn from a basis of $W$, stopping at the
+first counterexample for that $L$ or after all $5^k$ tuples pass.
+Multilinearity makes these tests decisive for all semi-magic arrays.
+The results agree with \eqref{eq:star} in all $48+11\,232$ cases.
+Exactly $8$ and $480$ maps, respectively, satisfy the condition.
 \end{remark}
 
 \subsection{Why powers of three}
@@ -1123,22 +1122,19 @@ Order-$243$ certificate & \texttt{EulerOrder243Cert.lean} together with
 \end{tabular}
 \end{center}
 
-The development accompanies this paper in the following public repository:
+The original verification development is archived in the following repository:
 \begin{center}\small
 \url{https://github.com/Bome2017/run004-euler-magic-verification}\\
 release \texttt{v1.0.0}, commit\\
 \texttt{b9b4821f2078fcd75c7786e760f336c7688ced30}
 \end{center}
-The independent checker described above is a single self-contained Python~3
-script requiring no libraries beyond the standard library, and is included
-with the development.
-
-Independently of the formalisation, a checker written from
-Definition~\ref{def:euler}, sharing no code with the search that produced the
-witnesses and none with the Lean development, rebuilds each witness from its
-printed factors and re-verifies it by exact integer arithmetic. Every
-computational statement in this paper is bounded, and we give the bounds
-explicitly rather than describe the checks as exhaustive without qualification.
+In verification revision 1.1.1, the standalone Python checker rebuilds the printed witnesses from their
+factors. It checks the row Gram matrix, both diagonal sums and the
+distinctness of the entry squares in exact integer arithmetic. The four
+order-specific scripts also multiply $M^{\tr}M$ directly. A separate
+script, \texttt{scripts/seed\_separation.py}, enumerates the quaternion
+factors for the bounded calculation in Sections~\ref{sec:proper}
+and~\ref{sec:open}. All these programs use Python's standard library.
 
 \begin{center}\footnotesize
 \begin{tabular}{@{}p{0.30\textwidth}p{0.62\textwidth}@{}}
@@ -1146,9 +1142,9 @@ explicitly rather than describe the checks as exhaustive without qualification.
 Statement & Exact scope of the check\\
 \midrule
 Witnesses of Thm~\ref{thm:tower} &
-  complete: all row norms, all off-diagonal row inner products, all column
-  norms, both diagonals, and all $n^2$ entry squares, in exact integer
-  arithmetic, for $n=9,27,81,243$\\[2pt]
+  all row inner products, both diagonal sums and all entry squares at
+  $n=9,27,81,243$. The four order-specific scripts also check the column
+  Gram matrices.\\[2pt]
 Distinct products, Table~\ref{tab:tower} &
   complete: all $9^k$ products for $k=2,3,4,5$\\[2pt]
 Prop.~\ref{prop:computational} &
@@ -1158,11 +1154,9 @@ Thm~\ref{thm:nine} identification &
   complete: $M_{L_9}(A,B)$ rebuilt and compared entrywise with the printed
   matrix\\[2pt]
 Thm~\ref{thm:converse}, verification &
-  complete for $k=2,3$: $L$ exhaustive over $GL_2(\FF_3)$ ($48$) and
-  $GL_3(\FF_3)$ ($11\,232$), and for each $L$ both identities evaluated on all
-  $5^k$ tuples from a basis of the rank-$5$ module of semi-magic arrays, which
-  by multilinearity decides them for \emph{all} semi-magic arrays. The theorem
-  itself is proved for all $k$ and $p$; this is a check, not its evidence\\[2pt]
+  every $L$ in $GL_2(\FF_3)$ ($48$) and $GL_3(\FF_3)$ ($11\,232$).
+  Both identities are tested on basis tuples until a counterexample is
+  found or all $5^k$ tuples pass.\\[2pt]
 Thm~\ref{thm:criterion}, cross-check &
   $L_9$ and $L_{27}$ are covered by the exhaustive test above; additionally
   sampled on $500$ random semi-magic tuples each. The theorem itself is proved,
@@ -1174,8 +1168,8 @@ Lemma~\ref{lem:quaternion} &
   $RR^{\tr}=N^2I$ verified for all $|w|,|x|,|y|,|z|\le4$; the identity itself is
   proved\\[2pt]
 Separation bound, \S\ref{sec:proper}, \S\ref{sec:open} &
-  quaternions with $|w|,|x|,|y|,|z|\le28$ only; a bounded observation, not a
-  theorem\\
+  \texttt{seed\_separation.py} compares exact ratios for distinct nonzero
+  squares in boxes of radii $8,12,16,20,24,28$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1197,9 +1191,8 @@ This section records the questions posed in the original preprint. The
 general existence question and the order-seven question below have since
 been answered. Kishore \cite{Kishore} gives an explicit order-seven matrix,
 and \cite[Corollary~5]{MehatHouseholder} proves existence for all $n\ge4$.
-A separate companion note, \emph{Uniform proper Euler magic matrices at
-powers of three}, supplies the distinct-product factors for every $k\ge2$.
-Its Lean proof is packaged separately from the author's original verification release.
+The companion note \cite{MehatUniform} supplies distinct-product factors
+for every $k\ge2$ and a Lean proof of proper existence in those orders.
 
 By Theorem~\ref{thm:general} together with
 Proposition~\ref{prop:properness}, the existence of a proper Euler magic matrix
@@ -1305,6 +1298,11 @@ responsible for the proofs, claims and citations.
 \bibitem{MehatHouseholder}
 S.~S.~Mehat, \emph{Householder families of proper Euler magic matrices},
 \href{https://arxiv.org/abs/2612.14690v1}{arXiv:2612.14690v1} (2026).
+
+\bibitem{MehatUniform}
+S.~S. Mehat, \emph{Uniform proper Euler magic matrices at powers of three},
+note and Lean~4 verification, \href{https://github.com/Bome2017/euler-magic-powers-of-three-uniform/releases/tag/v1.0.0}{version 1.0.0},
+11 December 2026.
 
 \bibitem{MehatSix} S.~S. Mehat, \emph{A proper Euler magic matrix of order 6},
 \href{https://arxiv.org/abs/2608.15318v1}{arXiv:2608.15318v1} (2026).

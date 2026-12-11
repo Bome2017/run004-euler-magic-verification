@@ -43,7 +43,7 @@ Status values:
 | Thm 3.4 at `k=3`, `L=L₂₇` | **Lean** | `Order27.kron27_isEulerMagic` | `EulerOrder27General.lean` |
 | — its pairing identities | Lean | `Order9.pairing_main`, `Order9.pairing_anti`, `Order27.pairing3_main`, `Order27.pairing3_anti` | `EulerOrder9General.lean`, `EulerOrder27General.lean` |
 | **Thm 3.5, the converse** | **paper** | verified `p=3` (`k=2,3`), `p=5` (`k=2`) | — |
-| Rem. 3.6, enumeration | checker | `48 + 11 232` maps, `5^k` basis tuples each | — |
+| Rem. 3.6, enumeration | checker | `48 + 11 232` maps, at most `5^k` basis tuples per map | — |
 | **Prop. 3.7, `(★)` iff `p ≤ 3`** | **paper** | verified `p ≤ 13` | — |
 | Cor. 3.8, universal two-factor | paper | Prop. 3.7 + Thm 3.5; verified at `p=5` | — |
 | Rem. 3.10, MOLS coincidence | checker | all 48 maps of `GL₂(𝔽₃)` | — |
@@ -72,7 +72,7 @@ Status values:
 | Paper | Status | Establishes it | File |
 |---|---|---|---|
 | Prop. 6.1, properness ⟺ distinct products | paper for the equivalence, Lean for sufficiency | `isProper_kronLex_of_injective`, `isProper_kron9_of_injective`, `isProper_kron27_of_injective`, `isProper_submatrix` | `EulerThreePow.lean` |
-| §6 separation bound | checker + `scripts/seed_separation.py` | bounded: quaternions with `|w|,|x|,|y|,|z| ≤ 28` | `data/seed_separation.out` |
+| §6 separation bound | `scripts/seed_separation.py` with `scripts/quaternion_seeds.py` | bounded: quaternions with component magnitudes through 28 | `data/seed_separation.out` |
 | **Prop. 7.1, orders 729 and 2187** | **checker** | all `9⁶` and `9⁷` products; also `scripts/verify_3k_condition.py` | `data/verify_3k_condition.out` |
 | §7 direct-sum identification | checker | `M_{L₉⊕L₉⊕L₉}` at 729, `M_{L₂₇⊕L₉⊕L₉}` at 2187 | — |
 | §9 open problems | — | nothing claimed | — |
@@ -89,11 +89,12 @@ The [later independent formalization](https://github.com/google-deepmind/formal-
 
 `checker/verify_paper_claims.py` does not read the Lean sources. It rebuilds
 each witness from the factors printed in the paper and checks Definition 1.1
-directly: all row norms, all off-diagonal row inner products, all column norms,
-both diagonals, and all `n²` entry squares, in exact integer arithmetic, for
-`n = 9, 27, 81, 243`. So the witnesses have two independent confirmations —
-Lean, and arithmetic that shares no code with Lean or with the original search.
+using the row Gram matrix, both diagonal sums, all squared entries and the
+nonzero scalar condition for the matrices of orders 9, 27, 81 and 243.
+The four `scripts/verify_order*.py` programs also check the column Gram
+matrix directly. The auxiliary `scripts/verify_3k_condition.py` checks
+additional tuples by exact arithmetic. Its order-27 and order-81 tuples
+have different Gram scalars from the Table 1 witnesses certified in Lean.
 
-`scripts/` holds the original development's own verification scripts, kept for
-provenance. They are *not* independent of the search that produced the
-witnesses; `checker/` is.
+The companion note proves proper existence in every order 3^k for k ≥ 2.
+[Mehat, *Uniform proper Euler magic matrices at powers of three*, v1.0.0](https://github.com/Bome2017/euler-magic-powers-of-three-uniform/releases/tag/v1.0.0).

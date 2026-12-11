@@ -27,15 +27,15 @@
 === Theorem 3.5 (converse): exhaustive over GL_k(F_3), rank-5 basis ===
   [PASS] each basis element is semi-magic with the stated line sum
   [PASS] the 5 basis elements span the lattice of integer semi-magic arrays (2000 random arrays reconstructed)
-  [PASS] Theorem 3.5 at p=3, k=2: (star) decides the identity on ALL semi-magic arrays, for every one of the 48 elements of GL_2(F_3) (25 basis tuples each); 8 satisfy (star)
-  [PASS] Theorem 3.5 at p=3, k=3: (star) decides the identity on ALL semi-magic arrays, for every one of the 11232 elements of GL_3(F_3) (125 basis tuples each); 480 satisfy (star)
+  [PASS] Theorem 3.5 at p=3, k=2: (star) decides the identity on ALL semi-magic arrays, for every one of the 48 elements of GL_2(F_3) (at most 25 basis tuples per map); 8 satisfy (star)
+  [PASS] Theorem 3.5 at p=3, k=3: (star) decides the identity on ALL semi-magic arrays, for every one of the 11232 elements of GL_3(F_3) (at most 125 basis tuples per map); 480 satisfy (star)
   [PASS] k=3: 480 linear maps satisfying (star), i.e. 480*27 = 12960 affine ones
   [FIRED] CONTROL: the identity holds on all semi-magic arrays for L = I_2 [I_2 violates (star)]
 
 === Theorem 3.5 at p = 5 (and Corollary 3.8) ===
   [PASS] p=5: basis has rank (p-1)^2+1 = 17
   [PASS] p=5: every basis element is semi-magic with the stated line sum
-  [PASS] Theorem 3.5 at p=5, k=2: (star) decides the identity for all 480 elements of GL_2(F_5) (289 basis tuples each)
+  [PASS] Theorem 3.5 at p=5, k=2: (star) decides the identity for all 480 elements of GL_2(F_5) (at most 289 basis tuples per map)
   [PASS] Corollary 3.8 at p=5: NO L in GL_2(F_5) forces the identities for every semi-magic pair
 
 === Proposition 3.7: only p <= 3 ===
@@ -51,7 +51,8 @@
   [PASS] plain Kronecker product main-diagonal square-sum = 89378208
   [PASS] plain Kronecker product antidiagonal square-sum = 13509612
   [PASS] plain Kronecker product has 81 distinct entry squares
-  [FIRED] CONTROL: plain Kronecker product is NOT Euler magic
+  [FIRED] CONTROL: zero matrix with zero scalar is Euler magic
+  [FIRED] CONTROL: plain Kronecker product is Euler magic
 
 === Theorem 4.1: order 9 ===
   [PASS] M_9 as printed equals M_{L_9}(A,B)

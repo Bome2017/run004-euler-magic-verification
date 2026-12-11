@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Independent re-verification of every numeric and structural claim made in
+Independent exact checks of the witnesses and reindexing criteria in
 
     Tensor constructions for Euler magic matrices and proper examples of
     orders 9, 27, 81 and 243
 
 This script is written from Definition 1.1 as transcribed in the paper.  It
 shares no code with the search that produced the witnesses and no code with the
-Lean development; it recomputes everything from the printed matrices.
+Lean development. The separate script scripts/seed_separation.py reproduces
+the paper's bounded quaternion-ratio calculation.
 
 It also runs fault-injection controls, which MUST fail, to show the checks have
 teeth.  A run is good only if it ends with "ALL CHECKS PASSED" and every
@@ -59,7 +60,9 @@ def is_orthogonality_factor(A):
 
 
 def is_euler_magic(M, gamma):
-    """Conditions (1),(2),(3) of Definition 1.1."""
+    """Test Definition 1.1 with its required nonzero Gram scalar."""
+    if gamma == 0:
+        return False
     n = len(M)
     for i in range(n):
         for j in range(n):
@@ -382,7 +385,7 @@ _FLAT = [[E[i][j] for i in range(3) for j in range(3)] for E in SM_BASIS]
 
 def identity_on_all_semimagic(L, k):
     """Decide whether BOTH diagonal identities hold for every semi-magic tuple,
-    by evaluating the multilinear forms on all 5^k basis tuples."""
+    by testing basis tuples until one fails or all pass."""
     n = 3 ** k
     fm = [[0] * n for _ in range(k)]
     fa = [[0] * n for _ in range(k)]
@@ -440,7 +443,7 @@ for k in (2, 3):
     nstar = sum(1 for L in Ls if satisfies_star(L, k))
     check(f"Theorem 3.5 at p=3, k={k}: (star) decides the identity on ALL semi-magic "
           f"arrays, for every one of the {len(Ls)} elements of GL_{k}(F_3) "
-          f"({5 ** k} basis tuples each); {nstar} satisfy (star)",
+          f"(at most {5 ** k} basis tuples per map); {nstar} satisfy (star)",
           mismatch == 0)
 
 # Cross-check against the archived count of affine reindexings at order 27:
@@ -549,7 +552,7 @@ mis5 = sum(1 for L in gl2_5
            != identity_all_semimagic_p(L, 2, P5, bas5, gam5))
 nstar5 = sum(1 for L in gl2_5 if star_p_k(L, 2, P5))
 check(f"Theorem 3.5 at p=5, k=2: (star) decides the identity for all "
-      f"{len(gl2_5)} elements of GL_2(F_5) ({len(bas5) ** 2} basis tuples each)",
+      f"{len(gl2_5)} elements of GL_2(F_5) (at most {len(bas5) ** 2} basis tuples per map)",
       mis5 == 0)
 check("Corollary 3.8 at p=5: NO L in GL_2(F_5) forces the identities for every "
       "semi-magic pair", nstar5 == 0)
@@ -586,7 +589,9 @@ check("plain Kronecker product main-diagonal square-sum = 89378208",
 check("plain Kronecker product antidiagonal square-sum = 13509612",
       sum(plain[i][8 - i] ** 2 for i in range(9)) == 13509612)
 check("plain Kronecker product has 81 distinct entry squares", is_proper(plain))
-control("CONTROL: plain Kronecker product is NOT Euler magic",
+control("CONTROL: zero matrix with zero scalar is Euler magic",
+        is_euler_magic([[0, 0], [0, 0]], 0))
+control("CONTROL: plain Kronecker product is Euler magic",
         is_euler_magic(plain, g9))
 
 print("\n=== Theorem 4.1: order 9 ===")
